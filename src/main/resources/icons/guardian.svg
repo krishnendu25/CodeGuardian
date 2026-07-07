@@ -1,0 +1,25 @@
+<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="cg-shield" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9BD32A"/>
+      <stop offset="1" stop-color="#6BA018"/>
+    </linearGradient>
+    <linearGradient id="cg-gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(0, 20)">
+    <path d="M128 108 Q128 96 140 96 L372 96 Q384 96 384 108 V250
+             C384 338 328 398 256 434 C184 398 128 338 128 250 Z"
+          fill="url(#cg-shield)" stroke="#4E7A12" stroke-width="5"/>
+    <path d="M128 108 Q128 96 140 96 L372 96 Q384 96 384 108 V206
+             C384 246 320 266 256 266 C192 266 128 246 128 206 Z"
+          fill="url(#cg-gloss)"/>
+    <g fill="none" stroke="#ffffff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="226,204 184,254 226,304"/>
+      <polyline points="286,204 328,254 286,304"/>
+      <line x1="272" y1="194" x2="240" y2="314"/>
+    </g>
+  </g>
+</svg>

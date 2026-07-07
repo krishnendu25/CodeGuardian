@@ -1,0 +1,45 @@
+<idea-plugin>
+    <id>dev.guardian.codeguardian</id>
+    <name>Code Guardian</name>
+    <vendor email="support@example.com" url="https://example.com">Guardian</vendor>
+
+    <description><![CDATA[
+        <p><b>Code Guardian</b> brings AI code review directly into Android Studio — no Gradle
+        changes required in your project.</p>
+        <ul>
+          <li>Sign in with your <b>NVIDIA API key</b>.</li>
+          <li>Review the current file or a selection.</li>
+          <li>See findings by severity and apply one-click <b>Fixes</b>.</li>
+          <li>Edit your own review <b>rules</b> in Settings.</li>
+        </ul>
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.vcs</depends>
+    <depends>Git4Idea</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="Code Guardian" anchor="right" icon="/icons/guardian.svg"
+                    factoryClass="dev.guardian.ide.ui.GuardianToolWindowFactory"/>
+
+        <applicationConfigurable parentId="tools"
+                    instance="dev.guardian.ide.settings.GuardianConfigurable"
+                    id="dev.guardian.settings" displayName="Code Guardian"/>
+
+        <applicationService serviceImplementation="dev.guardian.ide.settings.RulesState"/>
+        <applicationService serviceImplementation="dev.guardian.ide.auth.CredentialsService"/>
+        <projectService serviceImplementation="dev.guardian.ide.vcs.ChangeSummaryService"/>
+
+        <notificationGroup id="Code Guardian" displayType="BALLOON"/>
+    </extensions>
+
+    <actions>
+        <action id="Guardian.ReviewCurrentFile"
+                class="dev.guardian.ide.actions.ReviewCurrentFileAction"
+                text="Code Guardian: Review This File"
+                description="Run an AI review on the current file">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+            <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>
